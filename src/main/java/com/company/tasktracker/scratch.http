@@ -1,0 +1,8 @@
+POST http://localhost:8081/tasks
+Authorization: Basic user:78596117-7f66-4fed-8e76-be621c1f06b3
+Content-Type: application/json
+
+{
+  "title": "Learn Spring Boot",
+  "description": "Using IntelliJ client"
+}
