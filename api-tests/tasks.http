@@ -1,0 +1,42 @@
+### Health check
+GET http://localhost:8081/api/v1/tasks/health
+
+### Create a task
+POST http://localhost:8081/api/v1/tasks
+Content-Type: application/json
+
+{
+  "title": "Build Spring Boot REST API",
+  "description": "Implement CRUD, pagination, validation, and Swagger UI",
+  "priority": "HIGH",
+  "dueDate": "2026-12-15"
+}
+
+### List tasks (with optional filters & pagination)
+GET http://localhost:8081/api/v1/tasks?status=TODO&priority=HIGH&page=0&size=10&sort=createdAt,desc
+
+### Get single task by ID
+GET http://localhost:8081/api/v1/tasks/1
+
+### Update status only (PATCH)
+PATCH http://localhost:8081/api/v1/tasks/1/status
+Content-Type: application/json
+
+{
+  "status": "IN_PROGRESS"
+}
+
+### Full update (PUT)
+PUT http://localhost:8081/api/v1/tasks/1
+Content-Type: application/json
+
+{
+  "title": "Build Spring Boot REST API",
+  "description": "Completed CRUD, Swagger UI, and JUnit 5 tests",
+  "status": "COMPLETED",
+  "priority": "MEDIUM",
+  "dueDate": "2026-12-20"
+}
+
+### Delete task
+DELETE http://localhost:8081/api/v1/tasks/1
